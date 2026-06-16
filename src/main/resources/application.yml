@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: feature-flags
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/featureflags}
+    username: ${DB_USERNAME:featureflags}
+    password: ${DB_PASSWORD:featureflags}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 3000
+      initialization-fail-timeout: -1  # don't crash on startup if DB is briefly unavailable
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+feature-flags:
+  cache:
+    maximum-size: 10000
+    ttl-minutes: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,caches,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    com.example.featureflags: INFO
